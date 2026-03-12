@@ -3,7 +3,7 @@ import { AuthService } from './auth.service';
 import { CreateUserDto } from '../users/dto/create-user.dto';
 import { SignInDto } from './dto/signin.dto';
 
-@Controller()  // No prefix — routes will be /signup and /signin directly
+@Controller()
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
@@ -14,7 +14,6 @@ export class AuthController {
   }
 
   // POST /signin/
-  // HttpCode 200 because NestJS defaults POST to 201, but login should return 200
   @Post('signin')
   @HttpCode(HttpStatus.OK)
   async signin(@Body() signInDto: SignInDto) {

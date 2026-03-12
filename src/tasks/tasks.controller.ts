@@ -18,7 +18,7 @@ import { UpdateTaskDto } from './dto/update-task.dto';
 import { QueryTaskDto } from './dto/query-task.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
-// Apply JWT guard to ALL routes in this controller
+// Aplicamos JwtAuthGuard a todo el controlador para proteger todas las rutas de tareas
 @UseGuards(JwtAuthGuard)
 @Controller('tasks')
 export class TasksController {
@@ -27,11 +27,10 @@ export class TasksController {
   // POST /tasks/
   @Post()
   create(@Body() createTaskDto: CreateTaskDto, @Request() req) {
-    // req.user is populated by JwtStrategy.validate()
     return this.tasksService.create(createTaskDto, req.user.id);
   }
 
-  // GET /tasks/  (supports ?status=pending&page=1&limit=10&sortBy=createdAt&order=DESC)
+  // GET /tasks/
   @Get()
   findAll(@Query() query: QueryTaskDto, @Request() req) {
     return this.tasksService.findAll(query, req.user.id);

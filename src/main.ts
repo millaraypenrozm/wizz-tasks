@@ -5,16 +5,16 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // Enable global validation using class-validator decorators
+  // Define global validation pipe para validar automáticamente las solicitudes entrantes contra los DTOs definidos
   app.useGlobalPipes(
     new ValidationPipe({
-      whitelist: true,       // Strip properties not in DTO
-      forbidNonWhitelisted: true, // Throw error on unknown properties
-      transform: true,       // Auto-transform payloads to DTO instances
+      whitelist: true,       // No permite propiedades que no están definidas en el DTO
+      forbidNonWhitelisted: true, // Lanza un error si se envían propiedades no definidas en el DTO
+      transform: true,       // Transforma los payloads a los tipos definidos en los DTOs
     }),
   );
 
-  // Enable CORS for frontend access
+  // Habilita CORS para permitir solicitudes desde el frontend
   app.enableCors();
 
   const port = process.env.PORT || 3000;

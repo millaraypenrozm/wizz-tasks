@@ -15,13 +15,13 @@ export class UsersService {
   async create(createUserDto: CreateUserDto): Promise<Omit<User, 'password'>> {
     const { email, name, password } = createUserDto;
 
-    // Check if the email is already registered
+    // Revisa si el email ya está registrado para evitar duplicados
     const existingUser = await this.usersRepository.findOne({ where: { email } });
     if (existingUser) {
       throw new ConflictException('Email already registered');
     }
 
-    // Hash the password with 10 salt rounds before saving
+    // Hashea la contraseña antes de guardarla en la base de datos
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = this.usersRepository.create({
@@ -32,7 +32,7 @@ export class UsersService {
 
     const saved = await this.usersRepository.save(user);
 
-    // Return user WITHOUT the password field
+    // Retorna el usuario sin la contraseña para mayor seguridad
     const { password: _, ...result } = saved;
     return result;
   }

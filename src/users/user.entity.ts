@@ -19,11 +19,10 @@ export class User {
   @Column()
   name: string;
 
-  // We store the HASHED password, never plain text
+  // La contraseña se almacena como un hash seguro
   @Column()
   password: string;
 
-  // A user can have many tasks (one-to-many relationship)
   @OneToMany(() => Task, (task) => task.user)
   tasks: Task[];
 

@@ -3,7 +3,7 @@ import { Type } from 'class-transformer';
 import { TaskStatus, TaskPriority } from '../task.entity';
 
 export class QueryTaskDto {
-  // Filtering
+  // Filtro
   @IsOptional()
   @IsEnum(TaskStatus)
   status?: TaskStatus;
@@ -12,9 +12,9 @@ export class QueryTaskDto {
   @IsEnum(TaskPriority)
   priority?: TaskPriority;
 
-  // Pagination
+  // Paginación
   @IsOptional()
-  @Type(() => Number)   // Transform query string "10" to number 10
+  @Type(() => Number)
   @IsInt()
   @Min(1)
   page?: number = 1;
@@ -25,7 +25,7 @@ export class QueryTaskDto {
   @Min(1)
   limit?: number = 10;
 
-  // Sorting: e.g. ?sortBy=createdAt&order=DESC
+  // Orden
   @IsOptional()
   @IsString()
   sortBy?: string = 'createdAt';

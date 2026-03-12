@@ -10,9 +10,9 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: wizz_tasks
     ports:
-      - '5432:5432'          # Maps container port to your machine
+      - '5432:5432'          # Puerto para acceder a la base de datos desde el host
     volumes:
-      - postgres_data:/var/lib/postgresql/data  # Persist data between restarts
+      - postgres_data:/var/lib/postgresql/data  # Persistencia de datos usando un volumen nombrado
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U postgres']
       interval: 5s
@@ -26,7 +26,7 @@ services:
     ports:
       - '3000:3000'
     environment:
-      DB_HOST: db           # Use service name, not localhost
+      DB_HOST: db           # Usa el nombre del servicio de la base de datos como host
       DB_PORT: 5432
       DB_USERNAME: postgres
       DB_PASSWORD: postgres
@@ -36,8 +36,8 @@ services:
       PORT: 3000
     depends_on:
       db:
-        condition: service_healthy   # Wait for DB to be ready before starting API
+        condition: service_healthy   # Espera a que la base de datos esté saludable antes de iniciar la API
     restart: unless-stopped
 
 volumes:
-  postgres_data:   # Named volume persists data even if container is removed
+  postgres_data:   # Volumen nombrado para persistencia de datos de PostgreSQL

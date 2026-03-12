@@ -7,10 +7,10 @@ import { TasksModule } from './tasks/tasks.module';
 
 @Module({
   imports: [
-    // Load .env variables globally across the app
+    // Carga las variables de entorno desde un archivo .env y las hace disponibles globalmente en toda la aplicación
     ConfigModule.forRoot({ isGlobal: true }),
 
-    // Configure PostgreSQL connection using environment variables
+    // Configura la conexión a la base de datos PostgreSQL y las variables de entorno para los parámetros de conexión
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
@@ -22,8 +22,7 @@ import { TasksModule } from './tasks/tasks.module';
         password: config.get('DB_PASSWORD'),
         database: config.get('DB_NAME'),
         entities: [__dirname + '/**/*.entity{.ts,.js}'],
-        // AUTO-SYNC: Creates/updates tables automatically based on entities
-        // ⚠️ In production you'd use migrations instead, but for this test it's fine
+        // Crea automáticamente las tablas en la base de datos basándose en las entidades definidas
         synchronize: true,
         ssl: config.get('DB_SSL') === 'true'
           ? { rejectUnauthorized: false }

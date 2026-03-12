@@ -14,7 +14,6 @@ export class AuthService {
 
   async signup(createUserDto: CreateUserDto) {
     const user = await this.usersService.create(createUserDto);
-    // Issue a token immediately after signup (good UX)
     const token = this.generateToken(user.id, user.email);
     return { user, token };
   }
@@ -24,11 +23,9 @@ export class AuthService {
 
     const user = await this.usersService.findByEmail(email);
     if (!user) {
-      // Generic message to avoid leaking which field is wrong
       throw new UnauthorizedException('Invalid credentials');
     }
 
-    // Compare plain-text password with stored hash
     const isPasswordValid = await bcrypt.compare(password, user.password);
     if (!isPasswordValid) {
       throw new UnauthorizedException('Invalid credentials');

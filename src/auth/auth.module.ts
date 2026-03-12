@@ -11,7 +11,6 @@ import { UsersModule } from '../users/users.module';
   imports: [
     UsersModule,
     PassportModule,
-    // Configure JWT with secret from env variables
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],

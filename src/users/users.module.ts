@@ -4,10 +4,10 @@ import { User } from './user.entity';
 import { UsersService } from './users.service';
 
 @Module({
-  // Register the User entity so TypeORM can use it in this module
+  // Registra la entidad User con TypeORM para que el repositorio pueda ser inyectado
   imports: [TypeOrmModule.forFeature([User])],
   providers: [UsersService],
-  // Export UsersService so AuthModule can use it
+  // Exporta el servicio para que pueda ser utilizado en otros módulos (como AuthModule)
   exports: [UsersService],
 })
 export class UsersModule {}

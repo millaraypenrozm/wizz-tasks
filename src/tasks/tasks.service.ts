@@ -30,10 +30,10 @@ export class TasksService {
 
     const qb = this.tasksRepository.createQueryBuilder('task');
 
-    // Only return tasks that belong to the authenticated user
+    // Solo traemos las tareas del usuario autenticado
     qb.where('task.userId = :userId', { userId });
 
-    // Optional filters
+    // Filtros opcionales
     if (status) {
       qb.andWhere('task.status = :status', { status });
     }
@@ -41,14 +41,14 @@ export class TasksService {
       qb.andWhere('task.priority = :priority', { priority });
     }
 
-    // Whitelist allowed sort columns to prevent SQL injection
+    // Lista blanca de campos permitidos para ordenar
     const allowedSortFields = ['createdAt', 'updatedAt', 'title', 'dueDate', 'priority', 'status'];
     const safeSortBy = allowedSortFields.includes(sortBy) ? sortBy : 'createdAt';
 
-    // Sorting
+    // Ordenamiento
     qb.orderBy(`task.${safeSortBy}`, order);
 
-    // Pagination
+    // Paginación
     qb.skip((page - 1) * limit).take(limit);
 
     const [tasks, total] = await qb.getManyAndCount();
@@ -71,7 +71,7 @@ export class TasksService {
       throw new NotFoundException(`Task with id "${id}" not found`);
     }
 
-    // Ensure users can only access their own tasks
+    // Se asegura que el usuario solo pueda acceder a sus propias tareas
     if (task.userId !== userId) {
       throw new ForbiddenException('You do not have access to this task');
     }
@@ -82,7 +82,7 @@ export class TasksService {
   async update(id: string, updateTaskDto: UpdateTaskDto, userId: string): Promise<Task> {
     const task = await this.findOne(id, userId);
 
-    // Merge new values into the existing task object
+    // Hace un merge de los campos a actualizar en la tarea existente
     Object.assign(task, updateTaskDto);
 
     return this.tasksRepository.save(task);

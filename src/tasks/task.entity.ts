@@ -9,14 +9,14 @@ import {
 } from 'typeorm';
 import { User } from '../users/user.entity';
 
-// Enum to enforce valid task statuses
+// Enumeración para el estado de las tareas
 export enum TaskStatus {
   PENDING = 'pending',
   IN_PROGRESS = 'in_progress',
   DONE = 'done',
 }
 
-// Enum for priority levels
+// Enumeración para la prioridad de las tareas
 export enum TaskPriority {
   LOW = 'low',
   MEDIUM = 'medium',
@@ -51,8 +51,7 @@ export class Task {
   @Column({ type: 'date', nullable: true })
   dueDate: Date;
 
-  // Many tasks belong to one user (many-to-one relationship)
-  // onDelete: CASCADE means if user is deleted, their tasks are too
+  // Si se elimina un usuario, se eliminan sus tareas
   @ManyToOne(() => User, (user) => user.tasks, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'userId' })
   user: User;
