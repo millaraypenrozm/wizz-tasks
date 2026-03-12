@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # PostgreSQL database container
+  db:
+    image: postgres:16-alpine
+    container_name: wizz_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: wizz_tasks
+    ports:
+      - '5432:5432'          # Maps container port to your machine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # Persist data between restarts
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # NestJS API container
+  api:
+    build: .
+    container_name: wizz_api
+    ports:
+      - '3000:3000'
+    environment:
+      DB_HOST: db           # Use service name, not localhost
+      DB_PORT: 5432
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: wizz_tasks
+      JWT_SECRET: local_dev_secret_change_in_production
+      JWT_EXPIRES_IN: 7d
+      PORT: 3000
+    depends_on:
+      db:
+        condition: service_healthy   # Wait for DB to be ready before starting API
+    restart: unless-stopped
+
+volumes:
+  postgres_data:   # Named volume persists data even if container is removed
